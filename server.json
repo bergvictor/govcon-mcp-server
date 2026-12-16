@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bergvictor/govcon-mcp-server",
+  "title": "GovCon MCP Server",
+  "description": "Query SAM.gov contracts, USASpending awards, EU TED tenders, and Federal Register rules.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/bergvictor/govcon-mcp-server",
+    "source": "github",
+    "id": "1499717677"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/bergvictor/govcon-mcp-server:0.1.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

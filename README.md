@@ -1,0 +1,104 @@
+# govcon-mcp-server
+
+Standalone, MIT-licensed Model Context Protocol (MCP) server for querying SAM.gov contract opportunities, USASpending federal awards, EU TED procurement tenders, and the US Federal Register over `stdio`. No API keys are required.
+
+## Tools
+
+| Tool | Parameters | Defaults | Official Source |
+| --- | --- | --- | --- |
+| `search_sam_gov_contracts` | `query`, `naics`, `notice_type`, `set_aside`, `limit` | `""`, `""`, `""`, `""`, `10` | SAM.gov search API (`/api/prod/sgs/v1/search/`) + opportunity detail API |
+| `search_usaspending_awards` | `query`, `naics`, `award_type`, `limit` | `""`, `""`, `"contracts"`, `10` | USASpending API v2 (`/api/v2/search/spending_by_award/`) |
+| `search_eu_ted_tenders` | `query`, `country`, `cpv`, `limit` | `""`, `""`, `""`, `10` | EU TED API v3 (`/v3/notices/search`) |
+| `search_federal_register` | `query`, `document_type`, `agency`, `days_back`, `limit` | `""`, `""`, `""`, `60`, `10` | Federal Register API v1 (`/api/v1/documents.json`) |
+
+All four tools are read-only, return compact JSON, and clamp `limit` to `1..50` (default `10`).
+
+- `search_sam_gov_contracts` returns active opportunities sorted by most recently modified and concurrently fetches each opportunity's detail record for primary contracting officer name, email, and phone, plus NAICS codes and set-aside values. `notice_type` accepts SAM.gov codes (`o`, `k`, `p`, `r`, `s`, `a`, `g`, `i`, `u`), and `naics` accepts one or more comma-separated 2 to 6 digit codes.
+- `search_usaspending_awards` queries awards over the trailing 365 days sorted by award amount descending. `award_type` accepts `contracts`, `grants`, or `idvs`.
+- `search_eu_ted_tenders` queries active notices from the trailing 60 days ordered by `publication-date DESC`. `country` accepts comma-separated ISO-3 codes (such as `NOR`, `DEU`, `FRA`) and `cpv` accepts comma-separated 8-digit CPV codes.
+- `search_federal_register` returns newest matching documents within `days_back` (`1..3650`). `document_type` accepts `PRESDOCU`, `RULE`, `PRORULE`, or `NOTICE`, and `agency` accepts Federal Register slugs or common acronyms (such as `dod`, `epa`, `sec`, `fda`).
+
+## Installation
+
+Run directly with `uvx`:
+
+```bash
+uvx --from git+https://github.com/bergvictor/govcon-mcp-server govcon-mcp
+```
+
+Or install with `pip` inside a virtual environment (Python 3.10+):
+
+```bash
+python -m venv .venv
+.venv/bin/pip install git+https://github.com/bergvictor/govcon-mcp-server.git
+```
+
+Or run with Docker:
+
+```bash
+docker run -i --rm ghcr.io/bergvictor/govcon-mcp-server:0.1.0
+```
+
+## Client Configuration
+
+### Claude Desktop
+
+Add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "govcon-mcp": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/bergvictor/govcon-mcp-server", "govcon-mcp"]
+    }
+  }
+}
+```
+
+### Cursor
+
+Add the same `mcpServers` entry to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "govcon-mcp": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/bergvictor/govcon-mcp-server", "govcon-mcp"]
+    }
+  }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add govcon-mcp -- uvx --from git+https://github.com/bergvictor/govcon-mcp-server govcon-mcp
+```
+
+## Example Prompts
+
+- `Find active SAM.gov solicitations (notice_type o) for cybersecurity under NAICS 541512 with contracting officer contact details.`
+- `Show the largest USASpending federal contract awards for NAICS 541511 over the past year.`
+- `List recent active EU TED tenders in NOR under CPV 72000000.`
+- `Fetch Federal Register final rules (RULE) from EPA published in the last 30 days.`
+
+## Development
+
+```bash
+git clone https://github.com/bergvictor/govcon-mcp-server.git
+cd govcon-mcp-server
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest -v
+```
+
+## License
+
+[MIT](LICENSE)
+
+## Related
+
+For teams needing scheduled Slack or n8n alerts and persistent `onlyNew` deduplication across these feeds,
+see [vimplement-tools.pages.dev/govcon-tenders-api](https://vimplement-tools.pages.dev/govcon-tenders-api/).

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "govcon-mcp-server"
+version = "0.1.0"
+description = "Standalone MIT MCP server for querying SAM.gov, USASpending, EU TED tenders, and Federal Register."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Victor Berg" }]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+  "govcon",
+  "sam-gov",
+  "usaspending",
+  "procurement",
+  "tenders",
+  "eu-ted",
+  "federal-register",
+  "regtech",
+  "public-data",
+]
+dependencies = [
+  "mcp>=2.0.0,<3",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Repository = "https://github.com/bergvictor/govcon-mcp-server"
+Issues = "https://github.com/bergvictor/govcon-mcp-server/issues"
+
+[project.scripts]
+govcon-mcp = "govcon_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/govcon_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
