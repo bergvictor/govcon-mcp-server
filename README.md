@@ -1,5 +1,7 @@
 # govcon-mcp-server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bergvictor-govcon-mcp-server-b5343ca4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bergvictor-govcon-mcp-server-b5343ca4)
+
 Standalone, MIT-licensed Model Context Protocol (MCP) server for querying SAM.gov contract opportunities, USASpending federal awards, EU TED procurement tenders, and the US Federal Register over `stdio`. No API keys are required.
 
 ## Tools
