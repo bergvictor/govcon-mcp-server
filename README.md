@@ -98,7 +98,9 @@ python -m venv .venv
 
 [MIT](LICENSE)
 
-## Related
+## Related Tools & Guides
 
-For teams needing scheduled Slack or n8n alerts and persistent `onlyNew` deduplication across these feeds,
-see [vimplement-tools.pages.dev/govcon-tenders-api](https://vimplement-tools.pages.dev/govcon-tenders-api/).
+- Hosted GovCon & EU tenders APIs (scheduled Slack/n8n alerts and `onlyNew` deduplication): [vimplement-tools.pages.dev/govcon-tenders-api](https://vimplement-tools.pages.dev/govcon-tenders-api/)
+- Guide — SAM.gov API Python tutorial (zero-key federal contract search): [vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial](https://vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial/)
+- Guide — SAM.gov & EU TED tender alerts into Slack or HubSpot via n8n: [vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts](https://vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts/)
+- Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup/?preset=govcon](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon)
