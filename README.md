@@ -18,6 +18,16 @@ All four tools are read-only, return compact JSON, and clamp `limit` to `1..50` 
 - `search_eu_ted_tenders` queries active notices from the trailing 60 days ordered by `publication-date DESC`. `country` accepts comma-separated ISO-3 codes (such as `NOR`, `DEU`, `FRA`) and `cpv` accepts comma-separated 8-digit CPV codes.
 - `search_federal_register` returns newest matching documents within `days_back` (`1..3650`). `document_type` accepts `PRESDOCU`, `RULE`, `PRORULE`, or `NOTICE`, and `agency` accepts Federal Register slugs or common acronyms (such as `dod`, `epa`, `sec`, `fda`).
 
+## Local `stdio` vs Hosted Scheduled Alerts & Bulk Export
+
+Use this free MIT server for interactive GovCon/RegTech searches (`<=50` records per call) in Claude or Cursor. When you need daily cron schedules, persistent `onlyNew` deduplication (so you only see newly posted RFPs, awards, tenders, or Executive Orders), bulk CSV/JSON exports, or Slack/HubSpot/n8n pipelines:
+
+| Option | Pricing | What You Get |
+| --- | --- | --- |
+| **Hosted Apify PPE Actors** | `$5 / 1,000` (`$5/mo` free Apify credit, `$0` idle) | [SAM.gov Contracts Scraper](https://apify.com/vimplement/sam-gov-federal-contracts-api) · [USASpending Awards](https://apify.com/vimplement/usaspending-federal-contract-awards-api) · [EU & Norway TED Tenders](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) · [US Federal Register Rules & EOs](https://apify.com/vimplement/federal-register-rules-executive-orders-api) |
+| **Ready-to-Import n8n Workflows** | Free (MIT JSON) | [Workflows #09 (SAM.gov), #13 (EU TED), #14 (USASpending) & #17 (Federal Register)](https://vimplement-tools.pages.dev/n8n-templates/) |
+| **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Daily NAICS/CPV tender & rule alerts wired into Slack, HubSpot, Clay, Sheets, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) |
+
 ## Installation
 
 Run directly with `uvx`:
@@ -100,7 +110,9 @@ python -m venv .venv
 
 ## Related Tools & Guides
 
-- Hosted GovCon & EU tenders APIs (scheduled Slack/n8n alerts and `onlyNew` deduplication): [vimplement-tools.pages.dev/govcon-tenders-api](https://vimplement-tools.pages.dev/govcon-tenders-api/)
+- Hosted Apify Actors (`onlyNew` dedup, schedules, CSV/JSON & Slack/n8n): [SAM.gov Contracts (`$5/1k`)](https://apify.com/vimplement/sam-gov-federal-contracts-api) · [USASpending Awards (`$5/1k`)](https://apify.com/vimplement/usaspending-federal-contract-awards-api) · [EU & Norway TED Tenders (`$5/1k`)](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) · [US Federal Register (`$5/1k`)](https://apify.com/vimplement/federal-register-rules-executive-orders-api) · [GovCon & Tenders Suite](https://vimplement-tools.pages.dev/govcon-tenders-api/)
+- Guide — US Federal Register API Python tutorial (Executive Orders, EO 12866 rules & n8n alerts): [vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts](https://vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts/)
 - Guide — SAM.gov API Python tutorial (zero-key federal contract search): [vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial](https://vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial/)
 - Guide — SAM.gov & EU TED tender alerts into Slack or HubSpot via n8n: [vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts](https://vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts/)
 - Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup/?preset=govcon](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon)
+- Full 22-tool hosted MCP toolkit: [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
