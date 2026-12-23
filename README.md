@@ -24,9 +24,22 @@ Use this free MIT server for interactive GovCon/RegTech searches (`<=50` records
 
 | Option | Pricing | What You Get |
 | --- | --- | --- |
+| **Zero-Install Remote MCP & x402 (Base USDC)** | `$0` MCP preview · `$0.005–$0.01/call` Base USDC (`eip155:8453`, zero API key) | Streamable HTTP MCP at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) · Pay-per-call bulk JSON: [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) (`$0.01`), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) (`$0.01`), [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) (`$0.005`) · [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) |
 | **Hosted Apify PPE Actors** | `$5 / 1,000` (`$5/mo` free Apify credit, `$0` idle) | [SAM.gov Contracts Scraper](https://apify.com/vimplement/sam-gov-federal-contracts-api) · [USASpending Awards](https://apify.com/vimplement/usaspending-federal-contract-awards-api) · [EU & Norway TED Tenders](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) · [US Federal Register Rules & EOs](https://apify.com/vimplement/federal-register-rules-executive-orders-api) |
 | **Ready-to-Import n8n Workflows** | Free (MIT JSON) | [Workflows #09 (SAM.gov), #13 (EU TED), #14 (USASpending) & #17 (Federal Register)](https://vimplement-tools.pages.dev/n8n-templates/) |
 | **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Daily NAICS/CPV tender & rule alerts wired into Slack, HubSpot, Clay, Sheets, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) |
+
+### Zero-Install Remote MCP & x402 Base USDC Pay-Per-Call
+
+Skip local `uvx`/Python installs by connecting directly to the hosted Streamable HTTP MCP server (zero API key required):
+
+```bash
+claude mcp add --transport http vimplement-live https://vimplement-tools.pages.dev/api/mcp
+```
+
+Cursor / Claude Desktop `mcp.json`: `{"mcpServers": {"vimplement-live": {"url": "https://vimplement-tools.pages.dev/api/mcp"}}}`
+
+For direct pay-per-call bulk JSON on Base Mainnet USDC (`eip155:8453`, zero accounts or API keys): [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) (`$0.01`, up to 20 solicitations), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) (`$0.01`, up to 50 tenders), and [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) (`$0.005`, up to 20 Norwegian companies) — see [x402 Docs](https://vimplement-tools.pages.dev/x402/) and [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402).
 
 ## Installation
 
