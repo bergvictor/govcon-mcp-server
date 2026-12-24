@@ -24,14 +24,14 @@ Use this free MIT server for interactive GovCon/RegTech searches (`<=50` records
 
 | Option | Pricing | What You Get |
 | --- | --- | --- |
-| **Zero-Install Remote MCP & x402 (Base USDC)** | `$0` MCP preview · `$0.005–$0.01/call` Base USDC (`eip155:8453`, zero API key) | Streamable HTTP MCP at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) · Pay-per-call bulk JSON: [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) (`$0.01`), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) (`$0.01`), [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) (`$0.005`) · [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) |
+| **Zero-Auth Instant Remote MCP & x402 (Base USDC)** | `$0` MCP preview · `$0.005–$0.01/call` Base USDC (`eip155:8453`, zero API key) | **15 live hosted tools** (Healthy on Glama & Official MCP Registry `v1.24.0`) at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) ([Quickstart](https://vimplement-tools.pages.dev/mcp-server/)) · **15 x402 endpoints** (OpenAPI 3.0.3): [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) (`$0.01`), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) (`$0.01`), [`/api/x402/federal-register`](https://vimplement-tools.pages.dev/api/x402/federal-register) (`$0.005`), [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) (`$0.005`) · [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [OpenAPI 3.0.3](https://vimplement-tools.pages.dev/api/x402/openapi.json) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) |
 | **Hosted Apify PPE Actors** | `$2.50–$3 / 1,000` (Gold `-40%` · `$0.00005` start · `$5/mo` free credit) | [SAM.gov Contracts (`$3/1k`, Gold `$1.80`)](https://apify.com/vimplement/sam-gov-federal-contracts-api) · [USASpending Awards (`$3/1k`, Gold `$1.80`)](https://apify.com/vimplement/usaspending-federal-contract-awards-api) · [EU & Norway TED Tenders (`$3/1k`, Gold `$1.80`)](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) · [US Federal Register Rules & EOs (`$2.50/1k`, Gold `$1.50`)](https://apify.com/vimplement/federal-register-rules-executive-orders-api) ([45s Demo](https://youtu.be/NbVoSzd7xgM)) |
 | **Ready-to-Import n8n Workflows** | Free (MIT JSON) | [Workflows #09 (SAM.gov), #13 (EU TED), #14 (USASpending) & #17 (Federal Register)](https://vimplement-tools.pages.dev/n8n-templates/) |
-| **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Daily NAICS/CPV tender & rule alerts wired into Slack, HubSpot, Clay, Sheets, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) |
+| **Done-For-You 48-Hour Automation Packages** | `$499–$1,499` fixed (`$299` single-pipeline starter, `$0` retainer) | [Done-For-You 48-Hour n8n / Slack / CRM Automation Packages](https://vimplement-tools.pages.dev/automation-packages/) · [GovCon quick setup (`$299`) for daily NAICS/CPV tender & rule alerts into Slack, HubSpot, Clay, Sheets, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon) |
 
-### Zero-Install Remote MCP & x402 Base USDC Pay-Per-Call
+### Zero-Auth Instant Remote MCP (`15` Live Tools) & x402 Base USDC Pay-Per-Call
 
-Skip local `uvx`/Python installs by connecting directly to the hosted Streamable HTTP MCP server (zero API key required):
+Skip local `uvx`/Python installs by connecting directly to our hosted **15-tool Streamable HTTP Remote MCP** (Healthy on Glama & Official MCP Registry `v1.24.0`, zero API key required — see [MCP Server Quickstart](https://vimplement-tools.pages.dev/mcp-server/)):
 
 ```bash
 claude mcp add --transport http vimplement-live https://vimplement-tools.pages.dev/api/mcp
@@ -39,7 +39,7 @@ claude mcp add --transport http vimplement-live https://vimplement-tools.pages.d
 
 Cursor / Claude Desktop `mcp.json`: `{"mcpServers": {"vimplement-live": {"url": "https://vimplement-tools.pages.dev/api/mcp"}}}`
 
-For direct pay-per-call bulk JSON on Base Mainnet USDC (`eip155:8453`, zero accounts or API keys): [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) (`$0.01`, up to 20 solicitations), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) (`$0.01`, up to 50 tenders), and [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) (`$0.005`, up to 20 Norwegian companies) — see [x402 Docs](https://vimplement-tools.pages.dev/x402/) and [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402).
+For direct pay-per-call bulk JSON on Base Mainnet USDC (`eip155:8453`, **15 endpoints**, `$0.005–$0.01/call`, zero accounts or API keys): [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam) (`$0.01`, up to 20 solicitations), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted) (`$0.01`, up to 50 tenders), [`/api/x402/federal-register`](https://vimplement-tools.pages.dev/api/x402/federal-register) (`$0.005`, up to 50 Federal Register documents), and [`/api/x402/brreg`](https://vimplement-tools.pages.dev/api/x402/brreg) (`$0.005`, up to 20 Norwegian companies) — see [x402 Docs](https://vimplement-tools.pages.dev/x402/), [OpenAPI 3.0.3 Spec](https://vimplement-tools.pages.dev/api/x402/openapi.json), and [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402).
 
 ## Installation
 
@@ -128,5 +128,5 @@ python -m venv .venv
 - Guide — US Federal Register API Python tutorial (Executive Orders, EO 12866 rules & n8n alerts): [vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts](https://vimplement-tools.pages.dev/guides/federal-register-api-python-executive-orders-alerts/)
 - Guide — SAM.gov API Python tutorial (zero-key federal contract search): [vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial](https://vimplement-tools.pages.dev/guides/sam-gov-api-python-tutorial/)
 - Guide — SAM.gov & EU TED tender alerts into Slack or HubSpot via n8n: [vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts](https://vimplement-tools.pages.dev/guides/sam-gov-eu-ted-tenders-n8n-alerts/)
-- Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup/?preset=govcon](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon)
-- Full 22-tool hosted MCP toolkit: [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
+- Done-For-You 48-Hour n8n / Slack / CRM Automation Packages (`$499–$1,499`): [vimplement-tools.pages.dev/automation-packages](https://vimplement-tools.pages.dev/automation-packages/) · [GovCon single-pipeline setup (`$299`)](https://vimplement-tools.pages.dev/dfy-setup/?preset=govcon)
+- Zero-Auth 15-tool Remote MCP Quickstart & 22-tool hosted MCP toolkit (`v1.24.0` on Official MCP Registry & Glama): [vimplement-tools.pages.dev/mcp-server](https://vimplement-tools.pages.dev/mcp-server/) · [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
