@@ -2,6 +2,18 @@
 
 Standalone, MIT-licensed Model Context Protocol (MCP) server for querying SAM.gov contract opportunities, USASpending federal awards, EU TED procurement tenders, and the US Federal Register over `stdio`. No API keys are required.
 
+## Instant Hosted Cloud Access (Zero Local Setup)
+
+Skip local `uvx`/Python setup — query SAM.gov, EU TED, Federal Register & Norway Brreg directly over hosted MCP, pay per call in Base USDC with no API key, or run bulk scheduled GovCon pipelines with Card/PayPal:
+
+| Access Mode | Pricing & Billing | Direct Live Endpoints |
+| --- | --- | --- |
+| **Free Preview Remote MCP** | **`$0`** (zero auth, zero install) | [`vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp) — `15` zero-auth tools + `x402_bulk_data_query` |
+| **Pure Pay-Per-Call x402 MCP / REST** | **`$0.005–$0.01 / call`** (Base USDC, no API key) | [`vimplement-tools.pages.dev/api/x402/mcp`](https://vimplement-tools.pages.dev/api/x402/mcp) · [`vimplement-tools.pages.dev/x402/`](https://vimplement-tools.pages.dev/x402/) (25 PaidByBots-verified Base USDC endpoints incl. [`/api/x402/sam`](https://vimplement-tools.pages.dev/api/x402/sam), [`/api/x402/ted`](https://vimplement-tools.pages.dev/api/x402/ted), [`/api/x402/federal-register`](https://vimplement-tools.pages.dev/api/x402/federal-register)) |
+| **Managed Bulk API on Apify Store** | **`$2.50–$3 / 1k`** (`$1–$4/1k` suite, Card/PayPal live) | [SAM.gov Contracts](https://apify.com/vimplement/sam-gov-federal-contracts-api) · [USASpending Awards](https://apify.com/vimplement/usaspending-federal-contract-awards-api) · [EU & Norway TED Tenders](https://apify.com/vimplement/eu-ted-public-procurement-tenders-api) · [US Federal Register](https://apify.com/vimplement/federal-register-rules-executive-orders-api) |
+
+**Norway B2B EHF 3.0 & ELMA 2027 Compliance:** Free bulk ELMA/Peppol lookup + live **`790 kr`** compliance kit checkout at **[vimplement.no/ehf](https://www.vimplement.no/ehf)**.
+
 ## Tools
 
 | Tool | Parameters | Defaults | Official Source |
